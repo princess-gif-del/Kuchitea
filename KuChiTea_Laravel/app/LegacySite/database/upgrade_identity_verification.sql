@@ -1,0 +1,30 @@
+-- Identity verification table for an existing database.
+-- (The site also creates it automatically the first time identity.php is opened.)
+CREATE TABLE IF NOT EXISTS identity_verifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  status ENUM('started','scan_failed','face_failed','verified','cancelled') NOT NULL DEFAULT 'started',
+  stage VARCHAR(12) NOT NULL DEFAULT 'upload',
+  id_type VARCHAR(12) NOT NULL,
+  full_name VARCHAR(120) NULL,
+  birth_date DATE NULL,
+  age TINYINT UNSIGNED NULL,
+  address VARCHAR(255) NULL,
+  id_number_masked VARCHAR(32) NULL,
+  id_number_hash CHAR(64) NULL,
+  expiry_date DATE NULL,
+  ocr_confidence DECIMAL(5,2) NULL,
+  face_distance DECIMAL(6,4) NULL,
+  face_match TINYINT(1) NOT NULL DEFAULT 0,
+  scan_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  face_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  user_edited TINYINT(1) NOT NULL DEFAULT 0,
+  fail_reason VARCHAR(160) NULL,
+  consent_at DATETIME NOT NULL,
+  ip VARCHAR(45) NULL,
+  user_agent VARCHAR(200) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  completed_at DATETIME NULL,
+  INDEX idx_idv_status (status),
+  INDEX idx_idv_created (created_at),
+  INDEX idx_idv_hash (id_number_hash)
+) ENGINE=InnoDB;
